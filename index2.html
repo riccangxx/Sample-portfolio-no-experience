@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ricca Neuda | Professional Virtual Assistant</title>
+
+<!-- Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@400;500;600&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- AOS Animations -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #faf8f4;
+  --alt-bg: #f5f1ec;
+  --surface: #ffffff;
+  --text: #2d2d2d;
+  --muted: #6b6b6b;
+  --accent: #a8937c;
+  --border: #e5e7eb;
+  --button: #111111;
+}
+
+[data-theme="dark"] {
+  --bg: #111111;
+  --alt-bg: #1a1a1a;
+  --surface: #1a1a1a;
+  --text: #f4f4f4;
+  --muted: #b5b5b5;
+  --border: #2a2a2a;
+  --button: #ffffff;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+/* HEADINGS */
+h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.3; margin: 0 0 1rem; letter-spacing: -0.02em;}
+h1 {
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  line-height: 1.2;
+  font-weight: 600;
+}
+h2 { font-size: 2.4rem; margin-bottom: 1rem; }
+h3 { font-size: 1.7rem; margin-bottom: 0.8rem; }
+
+/* SECONDARY INFO */
+.info-text { font-family: 'Roboto Mono', monospace; color: var(--accent); font-size: 0.8rem; display: block; margin-top: .3rem; }
+
+/* SECTIONS */
+section {
+  padding: 6rem 0;
+}
+section.alt { background: var(--alt-bg); }
+.container {
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+
+/* NAV */
+header { display: flex; justify-content: space-between; align-items: center; padding: 2rem 6vw; font-size: 20px; }
+nav a { margin-left: 2rem; text-decoration: none; color: var(--text); font-weight: 500; transition: transform .2s; }
+nav a:hover { transform: scale(1.05); }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 60px;
+  padding: 16px 32px;
+
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  background: #1a1a1a;
+  color: #faf9f7;
+
+  border-radius: 30px;
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+}
+
+.cta:hover {
+  background: #000;
+  transform: translateY(-1px);
+}
+
+.toggle { cursor: pointer; border: 1px solid var(--border); padding: .5rem .9rem; border-radius: 8px; margin-left: 1rem; }
+
+/* HERO */
+.hero h1 {
+  color: #1a1a1a;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 4rem;
+  align-items: center;
+}
+.badge { display: inline-block; padding: .5rem 1.2rem; border: 1px solid var(--border); border-radius: 999px; margin-bottom: 1rem; font-size: 1rem; }
+.hero img { width: 100%; border-radius: 24px; box-shadow: 0 30px 60px rgba(0,0,0,.08); }
+.hero-image img {
+  max-width: 420px;
+  margin-left: auto;
+}
+.hero-text {
+  max-width: 560px;
+}
+.hero .highlight {
+  color: var(--accent);
+  display: inline-block;
+}
+.hero-description {
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1.125rem;     /* 18px */
+  line-height: 1.7;
+  color: #5a5a5a;
+  margin: 1.2rem 0 2rem;
+  max-width: 480px;
+}
+
+
+.outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  height: 60px;
+  padding: 16px 32px;
+
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  background: transparent;
+  color: #1a1a1a;
+
+  border: 2px solid #1a1a1a;
+  border-radius: 30px;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: all 0.35s ease;
+}
+
+.outline:hover {
+  background: #1a1a1a;
+  color: #faf9f7;
+  transform: translateY(-1px);
+}
+
+.profile-photo {
+  width: 220px;               /* adjust if needed */
+  border-radius: 50%;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.18);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* ABOUT */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+}
+.about-content {
+  position: relative;
+}
+
+.strength-card {
+  position: relative;
+  z-index: 1;
+  pointer-events: auto;
+}
+
+.about-header {
+  text-align: center;
+  max-width: 720px;
+  margin: 0 auto 3rem;
+}
+
+.section-label {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+
+.strength-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.strength-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+/* SERVICES */
+.service-card { display: flex; flex-direction: column; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: transform .3s; cursor: pointer; text-align: center; }
+.service-card:hover { transform: translateY(-5px) scale(1.02); }
+.service-card span.emoji { font-size: 3rem; margin-bottom: 1rem; transition: transform .3s; }
+.service-card:hover span.emoji { transform: rotate(15deg); }
+.service-card p,
+.process-step p {
+  font-size: 0.95rem;
+}
+
+
+/* CARDS */
+.grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 2rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: transform .3s; }
+.card:hover { transform: translateY(-5px); }
+.card hr { border: 0; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+.card p {
+  font-size: 0.95rem;
+}
+
+
+/* PROCESS */
+.process-step { display: flex; flex-direction: column; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; transition: transform .3s; cursor: pointer; text-align: center; }
+.process-step:hover { transform: translateY(-5px) scale(1.02); }
+.process-step span.number { font-size: 2rem; font-weight: 700; color: var(--accent); margin-bottom: 1rem; }
+
+/* CONTACT BOX */
+.contact-center { text-align: center; margin-top: 2rem; }
+.contact-center a { padding: .7rem 1.4rem; background: var(--button); color: var(--bg); border-radius: 999px; text-decoration: none; display: inline-block; margin-top: 1rem; transition: transform .2s; }
+.contact-center a:hover { transform: scale(1.05); }
+
+/* PORTFOLIO + TOOLS PILLS */
+.tool-pill {
+  display: inline-block;
+  background: #ffffff;
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .3rem .75rem;
+  margin: 0 .3rem .3rem 0;
+  font-family: 'Roboto Mono', monospace;
+  font-size: 0.75rem;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, transform .2s ease;
+}
+
+.tool-pill:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+/* TOOLS & SKILLS */
+.tools-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.tools-category {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1rem;
+  text-align: left;
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.tools-category:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,0.08);
+}
+
+.tools-category span.tool-pill { margin-bottom: .3rem; display: inline-block; }
+
+/* FOOTER */
+footer { background: #0f0f0f; color: #fff; padding: 4rem 6vw; font-size: 0.85rem; display: flex; justify-content: space-between; flex-wrap: wrap; }
+footer div { flex: 1; min-width: 180px; margin-bottom: 1rem; }
+footer a { color: #fff; text-decoration: none; display:block; margin:.3rem 0; transition: transform .2s; }
+footer a:hover { transform: translateY(-3px) scale(1.05); }
+footer .bottom { width:100%; margin-top:2rem; border-top:1px solid var(--border); padding-top:1rem; color:#bbb; text-align:center; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* CONTACT MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.6);
+  z-index: 999;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.modal.show {
+  display: flex;
+  opacity: 1;
+}
+
+
+.modal-content {
+  background: var(--surface);
+  padding: 2.5rem;
+  border-radius: 24px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 30px 60px rgba(0,0,0,.25);
+}
+
+.modal h2 {
+  margin-top: 0;
+}
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  padding: .9rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-family: inherit;
+  font-size: .95rem;
+}
+
+.modal textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.modal button {
+  width: 100%;
+  padding: .9rem;
+  background: var(--button);
+  color: var(--bg);
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: .95rem;
+}
+
+.modal button:hover {
+  opacity: .9;
+}
+
+.close {
+  float: right;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+/* MODAL ANIMATION */
+.modal-content {
+  animation: popIn 0.3s ease;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <strong>Ricca Neuda</strong>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#work">Portfolio</a>
+    <a href="#services">Services</a>
+    <a href="#tools">Tools & Skills</a>
+    <a href="#process">Process</a>
+    <a href="#contact" class="cta">Let's Talk</a>
+    <span class="toggle" onclick="toggleTheme()">🌙</span>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" data-aos="fade-up">
+  <div class="container hero-grid">
+
+    <div class="hero-text">
+      <span class="badge">✨Your Creative Right Hand</span>
+      <h1>I help business owners <span class="highlight">scale their vision</span><br>without the overwhelm</h1>
+     <p class="hero-description">
+  Virtual assistant, content creator, and marketing support specialist who turns your to-do list into done.
+</p>
+      <div class="buttons">
+        <a href="#contact" class="cta">Hire Me ➔</a>
+        <a href="#work" class="outline">View My Work</a>
+      </div>
+    </div>
+
+    <div class="hero-image">
+     <img src="profile.png" alt="Ricca Neuda" class="profile-photo">
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section id="about" class="alt" data-aos="fade-up">
+  <div class="container">
+    
+   <div class="about-header">
+  <span class="section-label">About Me</span>
+
+  <h2 class="section-title">
+    Hi, I'm Ricca — your partner in growth
+  </h2>
+</div>
+
+<div class="about-content">
+      <div>
+        <p>
+          I've spent years mastering the art of making busy entrepreneurs'
+          lives easier. What started as a passion for organization and creative
+          problem-solving has evolved into a career I absolutely love — helping
+          ambitious business owners scale without burning out.
+        </p>
+
+        <p>
+          I'm not just another virtual assistant checking boxes. I'm the
+          proactive partner who anticipates your needs, solves problems before
+          they arise, and genuinely celebrates your wins.
+        </p>
+
+        <p>
+          What makes me different? I bring a perfect blend of creativity and
+          organization. I treat your business like it's my own.
+        </p>
+      </div>
+
+      <div class="strengths">
+        <div class="strength-card">
+          <strong>💖 Genuinely Invested</strong>
+          <p>Your success is my success.</p>
+        </div>
+
+        <div class="strength-card">
+          <strong>🔍 Detail-Oriented</strong>
+          <p>I catch what others miss.</p>
+        </div>
+
+        <div class="strength-card">
+          <strong>⚡ Proactive & Fast</strong>
+          <p>I move before things stall.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- PORTFOLIO -->
+<section id="work" data-aos="fade-up">
+  <div class="container">
+<h2>Portfolio - Recent Work & Results</h2>
+<p>Note: Representative examples of my work. Actual project details are confidential to protect client privacy.</p>
+
+<div class="grid">
+<!-- Social Media Project -->
+<div class="card">
+<span class="tool-pill">Social Media</span>
+<h3>Brand Social Media Management</h3>
+<p>Complete social media strategy and daily content management for real estate, increasing engagement by 150%.</p>
+<hr>
+<p class="info-text">Tools used:</p>
+<span class="tool-pill">Canva</span>
+<span class="tool-pill">Later</span>
+<span class="tool-pill">Instagram</span>
+<span class="tool-pill">Facebook</span>
+<span class="tool-pill">LinkedIn</span>
+<span class="tool-pill">Youtube</span>
+<p class="info-text">150% engagement increase</p>
+</div>
+
+<!-- Marketing Project -->
+<div class="card">
+<span class="tool-pill">Marketing</span>
+<h3>Email Marketing Campaign</h3>
+<p>Developed and executed 6-month email marketing campaign resulting in 35% open rate improvement.</p>
+<hr>
+<p class="info-text">Tools used:</p>
+<span class="tool-pill">Mailchimp</span>
+<span class="tool-pill">Flodesk</span>
+<span class="tool-pill">Canva</span>
+<span class="tool-pill">Google Analytics</span>
+<p class="info-text">35% open rate boost</p>
+</div>
+
+<!-- Project Management -->
+<div class="card">
+<span class="tool-pill">Project Management</span>
+<h3>Project Workflow Optimization</h3>
+<p>Streamlined team workflows using Notion, reducing project completion time by 40%.</p>
+<hr>
+<p class="info-text">Tools used:</p>
+<span class="tool-pill">Notion</span>
+<span class="tool-pill">Google sheets</span>
+<span class="tool-pill">Slack</span>
+<p class="info-text">40% time savings</p>
+</div>
+
+<!-- Content Strategy -->
+<div class="card">
+<span class="tool-pill">Content Strategy</span>
+<h3>Content Calendar System</h3>
+<p>Built comprehensive content planning system enabling 3 months of advance content scheduling.</p>
+<hr>
+<p class="info-text">Tools used:</p>
+<span class="tool-pill">Notion</span>
+<span class="tool-pill">Basecamp</span>
+<span class="tool-pill">Google Workspace</span>
+</div>
+
+<!-- Operations -->
+<div class="card">
+<span class="tool-pill">Operations</span>
+<h3>Client Onboarding Automation</h3>
+<p>Created automated client onboarding system, improving response time and client satisfaction.</p>
+<hr>
+<p class="info-text">Tools used:</p>
+<span class="tool-pill">Gmail</span>
+<span class="tool-pill">Google Forms</span>
+<p class="info-text">90% faster onboarding</p>
+</div>
+
+<!-- Event Management -->
+<div class="card">
+<span class="tool-pill">Event Management</span>
+<h3>Virtual Event Coordination</h3>
+<hr>
+<p class="info-text">Tools used:</p>
+<span class="tool-pill">Zoom</span>
+<span class="tool-pill">Calendly</span>
+<span class="tool-pill">Notion</span>
+<p class="info-text">200+ attendees</p>
+</div>
+</div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="alt" data-aos="fade-up">
+  <div class="container">
+<h2>Services</h2>
+<div class="grid">
+<div class="service-card"><span class="emoji">📧</span><h3>Virtual Assistance</h3><p>Manage emails, calendars, client communications, and day-to-day operations so you can focus on strategic growth.</p></div>
+<div class="service-card"><span class="emoji">🎨</span><h3>Content Creation</h3><p>Design graphics, write copy, manage social media, and create engaging content that connects with your audience.</p></div>
+<div class="service-card"><span class="emoji">📈</span><h3>Marketing Support</h3><p>Support campaigns, automate workflows, track metrics, and provide insights to maximize your marketing ROI.</p></div>
+<div class="service-card"><span class="emoji">🗂️</span><h3>Project Management</h3><p>Organize tasks, set timelines, and coordinate teams to ensure projects are delivered on time and on brand.</p></div>
+</div>
+</section>
+
+<!-- TOOLS & SKILLS -->
+<section id="tools" data-aos="fade-up">
+  <div class="container">
+<h2>Tools & Skills</h2>
+<p>I'm platform-agnostic and quick to learn. If you use something not listed here, I'll get up to speed fast.</p>
+<div class="tools-grid">
+<div class="tools-category"><strong>Communication</strong><hr>
+<span class="tool-pill">Zoom</span>
+<span class="tool-pill">Gmail</span>
+<span class="tool-pill">Microsoft Teams</span>
+</div>
+<div class="tools-category"><strong>Project Management</strong><hr>
+<span class="tool-pill">Google Docs</span>
+<span class="tool-pill">Basecamp</span>
+<span class="tool-pill">Notion</span>
+</div>
+<div class="tools-category"><strong>Design & Content</strong><hr>
+<span class="tool-pill">Canva</span>
+<span class="tool-pill">Capcut</span>
+</div>
+<div class="tools-category"><strong>Social Media</strong><hr>
+<span class="tool-pill">Later</span>
+<span class="tool-pill">Buffer</span>
+<span class="tool-pill">Hootsuite</span>
+<span class="tool-pill">Meta Business Suite</span>
+</div>
+<div class="tools-category"><strong>Marketing</strong><hr>
+<span class="tool-pill">Mailchimp</span>
+<span class="tool-pill">Activecampaign</span>
+<span class="tool-pill">Flodesk</span>
+</div>
+<div class="tools-category"><strong>Productivity</strong><hr>
+<span class="tool-pill">Google Workspace</span>
+<span class="tool-pill">Calendly</span>
+<span class="tool-pill">Dubsado</span>
+<span class="tool-pill">Airtable</span>
+</div>
+</div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="alt" data-aos="fade-up">
+  <div class="container">
+<h2>Process: How We Will Work Together</h2>
+<p>Simple, transparent, and designed to get you results fast.</p>
+<div class="grid">
+<div class="process-step"><span class="number">01</span><h3>Inquiry</h3><p>Reach out via email or the contact form. Tell me about your business and what you need help with.</p></div>
+<div class="process-step"><span class="number">02</span><h3>Discovery</h3><p>We'll hop on a call to discuss your goals, workflows, and how I can best support your vision.</p></div>
+<div class="process-step"><span class="number">03</span><h3>Execution</h3><p>I dive in and start delivering results. You'll see immediate improvements in your workflows and output.</p></div>
+<div class="process-step"><span class="number">04</span><h3>Ongoing Support</h3><p>Regular check-ins, continuous optimization, and proactive support to keep your business thriving.</p></div>
+</div>
+</section>
+
+<!-- LET'S WORK TOGETHER -->
+<section id="contact" data-aos="fade-up">
+  <div class="container">
+<div class="contact-center">
+<h2>Let's Work Together</h2>
+<p>Ready to get your time back? Let's chat about how I can support your business and help you focus on what you do best. No pressure, just a friendly conversation about your goals and how I can help you achieve them.</p>
+<p>I typically respond within 24 hours.</p>
+<a href="#" onclick="openModal()" class="cta">Let's Connect</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<div>
+<strong>Ricca Neuda</strong><br>Your creative right hand for business growth
+</div>
+<div>
+<strong>Quick Links</strong>
+<a href="#about">About</a>
+<a href="#work">Portfolio</a>
+<a href="#services">Services</a>
+<a href="#tools">Tools & Skills</a>
+<a href="#process">Process</a>
+<a href="#contact">Contact</a>
+</div>
+<div>
+<strong>Connect</strong>
+<a href="mailto:riccaneuda38@gmail.com">Email</a>
+<p>Based in: Available for remote work</p>
+<p>Availability: Accepting new clients</p>
+</div>
+<div class="bottom">
+<p>© 2026 Ricca Neuda. All rights reserved.</p>
+</div>
+</footer>
+
+<div id="contact-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+
+    <h2>Let’s Connect</h2>
+    <p>Tell me a bit about what you need help with.</p>
+
+    <form id="contact-form">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Your message..." required></textarea>
+
+      <button type="submit">Send Message</button>
+      <p id="form-status"></p>
+    </form>
+  </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({ once: true, duration: 800, offset: 120 });
+function toggleTheme(){
+  document.body.dataset.theme = document.body.dataset.theme === 'dark' ? '' : 'dark';
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  (function() {
+    emailjs.init("_a6T9vTgeLEpDgJR0");
+  })();
+</script>
+<script>
+function openModal() {
+  const modal = document.getElementById("contact-modal");
+  modal.classList.add("show");
+}
+
+function closeModal() {
+  const modal = document.getElementById("contact-modal");
+  modal.classList.remove("show");
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const form = document.getElementById("contact-form");
+
+  if (!form) return;
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const status = document.getElementById("form-status");
+    status.textContent = "Sending...";
+
+    emailjs.sendForm(
+      "service_l4ixmrw",
+      "template_qgiqzju",
+      this
+    ).then(() => {
+      status.textContent = "Message sent successfully 💌";
+      this.reset();
+      setTimeout(closeModal, 2000);
+    }).catch((error) => {
+      status.textContent = "Something went wrong. Please try again.";
+      console.error(error);
+    });
+  });
+});
+</script>
+
+
+
+</body>
+</html>
